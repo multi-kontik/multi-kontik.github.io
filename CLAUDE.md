@@ -83,12 +83,12 @@ All copy lives in `src/content.ts`. Components never hard-code it. Never invent 
    - Credit line, always shown: "Built by following Dave Ebbelaar's GenAI project course" with a link to https://www.youtube.com/watch?v=E8zpgNPx8jE
    - TODO: what Aaron changed or added himself. Give this the most space on the detail panel
    - TODO: screenshot of a real digest email with private addresses hidden, repo link
-2. **Deepfake detection methodology**, PRISM undergraduate research. This was methodology work and NO experiments were run. Say so plainly and never imply results
-3. **Hack The Future 2025**, hackathon. Python backend using the Gemini and GPT APIs, frontend taken from Figma to HTML/CSS. TODO: project name, what it does
-4. **Token-ring IPC system**, C on Linux (CSC209)
-5. **Clean Architecture application**, Java (CSC207). TODO: what the app does, own role in the team
-6. **GTA crime data explorer**, Python, tree-based data structure
-7. **Trust in Microsoft Copilot**, CSC300 group project with Microsoft through UofT's Sandbox program. TODO: confirm what may be shared publicly
+2. **Deepfake detection methodology**, PRISM undergraduate research. Literature review, proposal and experiment design (H.264 compression vs spatial and temporal detectors). This was methodology work and NO experiments were run. Say so plainly and never imply results
+3. **Token-ring IPC system**, C on Linux (CSC209), a multi-process text analyser with a ring of 8 workers
+4. **Hack The Future 2025**, hackathon. Product resale platform, Python backend using the Gemini and GPT APIs, frontend taken from Figma to HTML/CSS, 36 hours
+5. **RateMyMusic**, Java Clean Architecture app (CSC207), 6-person team. Aaron built the REST data access layer and the review upvote feature. TODO: what the app is for, outcome
+
+GTA crime data explorer and Trust in Microsoft Copilot are left out of the portfolio (not on the CV). `Aaron_CV.tex` is the source of truth for project facts.
 
 Coursework: describe it freely, but do not publish or link source code unless Aaron confirms the course allows it.
 

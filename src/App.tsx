@@ -112,9 +112,9 @@ function Contact() {
     <>
       <Heading>Contact</Heading>
       <ul>
-        <li>Email: {contact.email}</li>
+        <li>Email: <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
         <li>GitHub: <a href={contact.github}>{contact.github}</a></li>
-        <li>LinkedIn: {contact.linkedin}</li>
+        <li>LinkedIn: <a href={contact.linkedin}>{contact.linkedin}</a></li>
         <li>Resume (PDF): {contact.resume}</li>
       </ul>
     </>
