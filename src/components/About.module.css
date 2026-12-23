@@ -1,0 +1,83 @@
+.layout {
+  margin-top: clamp(1.25rem, 4vh, 2.5rem);
+  /* The right side stays open for the scene (Phase 6). */
+  max-width: 62rem;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: rgb(5 11 58 / 0.86);
+  border-left: 4px solid var(--surface);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 2rem) 100%, 0 100%);
+  padding-right: clamp(2.5rem, 5vw, 4rem);
+}
+
+.photo {
+  align-self: start;
+}
+
+.bio {
+  margin: 0 0 1rem;
+  max-width: 40rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--paper);
+}
+
+.label {
+  margin: 1.8rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--surface);
+}
+
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.entryTitle {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--paper);
+}
+
+.entryMeta {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--foam);
+}
+
+.entryDetail {
+  margin: 0.4rem 0 0;
+  max-width: 40rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--paper);
+}
+
+@media (max-width: 700px) {
+  .panel {
+    grid-template-columns: 1fr;
+    clip-path: none;
+    padding-right: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .photo {
+    max-width: 11rem;
+  }
+}

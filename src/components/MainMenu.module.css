@@ -46,6 +46,28 @@
   color: var(--foam);
 }
 
+/* ---------- Quick view, bottom left ---------- */
+
+.quick {
+  position: absolute;
+  left: clamp(1rem, 4vw, 3rem);
+  bottom: clamp(1rem, 4vh, 2rem);
+  z-index: 2;
+  padding: 0.5rem 0;
+  font-size: 1rem;
+  color: var(--foam);
+  text-underline-offset: 0.25em;
+}
+
+.quick:hover {
+  color: var(--paper);
+}
+
+.quick:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+
 /* ---------- Menu ---------- */
 
 .menu {

@@ -3,6 +3,7 @@ import { menu, projects, ui, type Project } from '../content'
 import { useListNav } from '../useListNav'
 import Heading from './Heading'
 import KeyHints from './KeyHints'
+import TitleBar from './TitleBar'
 import styles from './Projects.module.css'
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
@@ -54,9 +55,7 @@ export default function Projects({ detail, selected, onSelect }: Props) {
   return (
     <main className={styles.screen}>
       <div ref={listRef} className={open ? `${styles.list} ${styles.dimmed}` : styles.list}>
-        <header className={styles.titlebar}>
-          <Heading className={styles.title}>{title}</Heading>
-        </header>
+        <TitleBar>{title}</TitleBar>
 
         <ol className={styles.rows}>
           {projects.map((p, i) => (

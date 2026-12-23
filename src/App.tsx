@@ -1,56 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
-import { about, contact, menu, projects, skills, ui } from './content'
+import { menu, projects } from './content'
 import { useRoute } from './router'
-import Heading from './components/Heading'
+import About from './components/About'
+import Contact from './components/Contact'
 import MainMenu from './components/MainMenu'
 import Projects from './components/Projects'
+import QuickView from './components/QuickView'
+import Skills from './components/Skills'
 import Stage from './components/Stage'
 
 const INTRO_KEY = 'intro-seen'
-
-function Skills() {
-  return (
-    <>
-      <Heading>Skills</Heading>
-      {skills.tabs.map((t) => (
-        <section key={t.id}>
-          <h2>{t.label}</h2>
-          <ul>
-            {t.items.map((i) => (
-              <li key={i}>{i}</li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </>
-  )
-}
-
-function About() {
-  return (
-    <>
-      <Heading>About</Heading>
-      {about.bio.map((b) => (
-        <p key={b}>{b}</p>
-      ))}
-      <p>{about.education}</p>
-    </>
-  )
-}
-
-function Contact() {
-  return (
-    <>
-      <Heading>Contact</Heading>
-      <ul>
-        <li>Email: <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-        <li>GitHub: <a href={contact.github}>{contact.github}</a></li>
-        <li>LinkedIn: <a href={contact.linkedin}>{contact.linkedin}</a></li>
-        <li><a href={contact.resume}>Resume (PDF)</a></li>
-      </ul>
-    </>
-  )
-}
 
 export default function App() {
   const route = useRoute()
@@ -103,30 +62,20 @@ export default function App() {
   }, [section, detail])
 
   const render = ([sec, det]: string[]) => {
-    let page
     switch (sec) {
       case 'projects':
         return <Projects detail={det} selected={project} onSelect={onSelectProject} />
       case 'skills':
-        page = <Skills />
-        break
+        return <Skills />
       case 'about':
-        page = <About />
-        break
+        return <About />
       case 'contact':
-        page = <Contact />
-        break
+        return <Contact />
+      case 'quick':
+        return <QuickView />
       default:
         return <MainMenu selected={selected} onSelect={onSelect} intro={intro} onIntroDone={endIntro} />
     }
-    return (
-      <main className="plain">
-        <p>
-          <a href="#/">{ui.back}</a>
-        </p>
-        {page}
-      </main>
-    )
   }
 
   return <Stage route={route} render={render} />

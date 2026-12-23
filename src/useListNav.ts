@@ -36,9 +36,7 @@ export function useListNav({ count, selected, onSelect, onConfirm, containerRef,
       // A screen that is leaving (wiped away, inert) takes no input.
       if (containerRef.current?.closest('[inert]')) return
       const target = e.target as HTMLElement
-      const inOtherControl =
-        target.closest('a, button, input, select, textarea, [contenteditable]') && !containerRef.current?.contains(target)
-      if (inOtherControl) return
+      if (target.closest('input, select, textarea, [contenteditable]')) return
 
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault()
@@ -46,6 +44,10 @@ export function useListNav({ count, selected, onSelect, onConfirm, containerRef,
         onSelect(next)
         itemRefs.current?.[next]?.focus()
       } else if (e.key === 'Enter') {
+        // Enter on some other control (a tab, the Back hint, Quick view)
+        // does what that control does.
+        const isItem = itemRefs.current?.some((el) => el && el.contains(target))
+        if (target.closest('a, button') && !isItem) return
         e.preventDefault()
         onConfirm(selected)
       }

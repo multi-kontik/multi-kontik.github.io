@@ -35,10 +35,41 @@ export type SectionId = (typeof menu)[number]['id']
 export const ui = {
   menuLabel: 'Main menu',
   back: 'Back',
+  quickView: 'Quick view',
   keyHints: [
     { key: 'Enter', label: 'Confirm' },
     { key: 'Esc', label: 'Back' },
   ],
+  tabHint: { key: '← →', label: 'Tabs' },
+  skills: {
+    tabsLabel: 'Skill groups',
+    usedIn: 'Used in',
+  },
+  about: {
+    education: 'Education',
+    leadership: 'Teaching and leadership',
+  },
+  contact: {
+    inbox: 'Inbox',
+    email: 'Email',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    resume: 'Resume (PDF)',
+    resumeNote: 'One page, PDF',
+    copy: 'Copy',
+    copied: 'Copied',
+    copiedLong: 'Email address copied to the clipboard.',
+    copyFailed: 'Could not copy. The address is shown here to select by hand.',
+    open: 'Open',
+  },
+  quick: {
+    back: 'Back to the menu',
+    intro: 'A plain, one-page version of this site.',
+    projects: 'Projects',
+    skills: 'Skills',
+    about: 'About',
+    contact: 'Contact',
+  },
   project: {
     problem: 'Problem',
     whatIDid: 'What I did',
@@ -143,6 +174,8 @@ export const projects: Project[] = [
   },
 ]
 
+// Each skill lists the projects that used it, from each project's `skills`.
+// TODO: R is not used by any project on the site yet. Which course used it?
 export const skills = {
   tabs: [
     { id: 'languages', label: 'Languages', items: ['Python', 'C', 'Java', 'R', 'HTML/CSS'] },
@@ -154,10 +187,31 @@ export const skills = {
 
 export const about = {
   bio: [
-    'I go by Aaron. I am finishing an Honours BSc at the University of Toronto, with a Computer Science Specialist and a Mathematics Minor.',
-    'I am a Mongolian Presidential Scholarship recipient, and I co-founded the Ilgeelt Association, a non-profit that supports scholarship recipients.',
+    'I go by Aaron. I am studying for an Honours BSc at the University of Toronto, with a Computer Science Specialist and a Mathematics Minor.',
+    'I am a Mongolian Presidential Scholarship recipient, awarded for the top National Entrance Exam score in suburban Mongolia. I also co-founded the Ilgeelt Association, a non-profit that supports scholarship recipients.',
   ],
-  education: 'Honours BSc, Computer Science Specialist, Mathematics Minor. University of Toronto.',
+  education: {
+    school: 'University of Toronto',
+    degree: 'Honours BSc, Computer Science Specialist, Mathematics Minor',
+    dates: 'September 2024 to April 2028 (expected)',
+    gpa: 'GPA 4.0/4.0',
+  },
+  leadership: [
+    {
+      role: 'Co-founder, Governing Council member',
+      org: 'Ilgeelt Association, Ulaanbaatar',
+      dates: 'March 2024 to present',
+      detail:
+        'I co-founded a non-profit for Mongolian Presidential Scholarship recipients, organized the closing ceremony of a one-year program serving more than 300 recipients, and ran five advising sessions on applications and scholarships for more than 500 Grade 12 students.',
+    },
+    {
+      role: 'English and Mathematics Teacher',
+      org: 'Miracle Education Center, Ulaanbaatar',
+      dates: 'May 2024 to July 2024',
+      detail:
+        'I prepared 16 to 20 high school students for the National Entrance Exam, tutored 10 of them one-on-one and co-developed a two-month curriculum.',
+    },
+  ],
 }
 
 export const contact = {

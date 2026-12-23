@@ -1,0 +1,37 @@
+.slot {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(170deg, var(--surface) -30%, var(--deep) 45%, var(--abyss) 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 82% 100%, 0 100%);
+}
+
+.wave {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 18%;
+  height: 22%;
+  background: rgb(168 247 255 / 0.18);
+  clip-path: polygon(0 40%, 12% 20%, 28% 45%, 44% 15%, 60% 42%, 76% 18%, 90% 40%, 100% 25%, 100% 100%, 0 100%);
+}
+
+.wave2 {
+  bottom: 0;
+  height: 26%;
+  background: rgb(5 11 58 / 0.7);
+}
+
+.initial {
+  position: absolute;
+  top: 10%;
+  right: 12%;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(5rem, 12vw, 9rem);
+  line-height: 1;
+  color: var(--foam);
+  opacity: 0.85;
+}

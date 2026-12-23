@@ -19,7 +19,6 @@ body {
   font: 18px/1.6 var(--font-body);
 }
 
-.plain { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem; }
 a { color: var(--foam); }
 img { max-width: 100%; height: auto; display: block; margin-top: 1.5rem; }
 a:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }

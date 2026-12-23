@@ -105,6 +105,11 @@ export default function MainMenu({ selected, onSelect, intro = false, onIntroDon
         <p className={styles.tagline}>{site.tagline}</p>
       </header>
 
+      {/* Early in the tab order: the plain one-page version. */}
+      <a className={styles.quick} href="#/quick">
+        {ui.quickView}
+      </a>
+
       <nav ref={navRef} className={styles.menu} aria-label={ui.menuLabel}>
         <ul>
           {menu.map((item, i) => (
