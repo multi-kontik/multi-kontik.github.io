@@ -4,6 +4,9 @@ import { useRoute } from './router'
 import Heading from './components/Heading'
 import MainMenu from './components/MainMenu'
 import Projects from './components/Projects'
+import Stage from './components/Stage'
+
+const INTRO_KEY = 'intro-seen'
 
 function Skills() {
   return (
@@ -50,7 +53,8 @@ function Contact() {
 }
 
 export default function App() {
-  const [section, detail] = useRoute()
+  const route = useRoute()
+  const [section, detail] = route
 
   // Menu selection lives here so it survives a trip into a section:
   // coming back from Skills leaves Skills selected.
@@ -69,6 +73,25 @@ export default function App() {
     if (i >= 0) setProject(i)
   }, [detail])
 
+  // The menu intro plays once per browser tab session, and only when the
+  // visit starts on the menu.
+  const [intro, setIntro] = useState(() => {
+    if (section) return false
+    try {
+      return !sessionStorage.getItem(INTRO_KEY)
+    } catch {
+      return false
+    }
+  })
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(INTRO_KEY, '1')
+    } catch {
+      // Storage blocked: the intro just plays again next time.
+    }
+  }, [])
+  const endIntro = useCallback(() => setIntro(false), [])
+
   // Esc goes up one level: detail to list, section to menu.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -79,28 +102,32 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [section, detail])
 
-  let page
-  switch (section) {
-    case 'projects':
-      return <Projects detail={detail} selected={project} onSelect={onSelectProject} />
-    case 'skills':
-      page = <Skills />
-      break
-    case 'about':
-      page = <About />
-      break
-    case 'contact':
-      page = <Contact />
-      break
-    default:
-      return <MainMenu selected={selected} onSelect={onSelect} />
+  const render = ([sec, det]: string[]) => {
+    let page
+    switch (sec) {
+      case 'projects':
+        return <Projects detail={det} selected={project} onSelect={onSelectProject} />
+      case 'skills':
+        page = <Skills />
+        break
+      case 'about':
+        page = <About />
+        break
+      case 'contact':
+        page = <Contact />
+        break
+      default:
+        return <MainMenu selected={selected} onSelect={onSelect} intro={intro} onIntroDone={endIntro} />
+    }
+    return (
+      <main className="plain">
+        <p>
+          <a href="#/">{ui.back}</a>
+        </p>
+        {page}
+      </main>
+    )
   }
-  return (
-    <main className="plain">
-      <p>
-        <a href={detail ? `#/${section}` : '#/'}>{ui.back}</a>
-      </p>
-      {page}
-    </main>
-  )
+
+  return <Stage route={route} render={render} />
 }

@@ -1,5 +1,6 @@
-import { useCallback, useRef, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { menu, site, ui } from '../content'
+import { prefersReducedMotion, splashCrestFrames, splashFrames, toKeyframes } from '../liquid'
 import { useListNav } from '../useListNav'
 import Heading from './Heading'
 import KeyHints from './KeyHints'
@@ -42,9 +43,19 @@ function lookStyle(look: Look): CSSProperties {
 type Props = {
   selected: number
   onSelect: (index: number) => void
+  /** Play the intro: white screen, items appear in turn, a splash wipes down. */
+  intro?: boolean
+  onIntroDone?: () => void
 }
 
-export default function MainMenu({ selected, onSelect }: Props) {
+const SPLASH: KeyframeAnimationOptions = {
+  duration: 440,
+  delay: 520, // after the last item has appeared
+  easing: 'cubic-bezier(0.6, 0, 0.3, 1)',
+  fill: 'both',
+}
+
+export default function MainMenu({ selected, onSelect, intro = false, onIntroDone }: Props) {
   const navRef = useRef<HTMLElement>(null)
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([])
 
@@ -59,6 +70,33 @@ export default function MainMenu({ selected, onSelect }: Props) {
     containerRef: navRef,
     itemRefs: linkRefs,
   })
+
+  // Intro. Wait for the display font (at most 400ms) so the items don't
+  // change shape mid-animation, then run the sequence.
+  const introRef = useRef<HTMLDivElement>(null)
+  const splashCrestRef = useRef<HTMLDivElement>(null)
+  const [run, setRun] = useState(false)
+  useEffect(() => {
+    if (!intro) return
+    let live = true
+    Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 400))]).then(() => live && setRun(true))
+    return () => {
+      live = false
+    }
+  }, [intro])
+  useEffect(() => {
+    const el = introRef.current
+    if (!run || !el) return
+    const anims: Animation[] = []
+    if (prefersReducedMotion()) {
+      anims.push(el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, delay: 150, easing: 'ease', fill: 'both' }))
+    } else {
+      anims.push(el.animate(toKeyframes(splashFrames()), SPLASH))
+      if (splashCrestRef.current) anims.push(splashCrestRef.current.animate(toKeyframes(splashCrestFrames()), SPLASH))
+    }
+    anims[0].onfinish = () => onIntroDone?.()
+    return () => anims.forEach((a) => a.cancel())
+  }, [run, onIntroDone])
 
   return (
     <main className={styles.screen}>
@@ -93,6 +131,27 @@ export default function MainMenu({ selected, onSelect }: Props) {
       </nav>
 
       <KeyHints />
+
+      {intro && (
+        // Same layout classes as the real menu, so these items sit exactly on
+        // top of the real ones and seem to change colour as the splash passes.
+        <>
+          <div ref={introRef} className={run ? `${styles.intro} ${styles.run}` : styles.intro} aria-hidden="true">
+            <div className={styles.menu}>
+              <ul>
+                {menu.map((item, i) => (
+                  <li key={item.id} style={lookStyle(LOOKS[i])}>
+                    <span className={`${styles.item} ${styles.introItem}`} style={{ '--n': i } as CSSProperties}>
+                      {item.label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div ref={splashCrestRef} className={styles.splashCrest} aria-hidden="true" />
+        </>
+      )}
     </main>
   )
 }

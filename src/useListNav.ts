@@ -33,6 +33,8 @@ export function useListNav({ count, selected, onSelect, onConfirm, containerRef,
     if (!enabled) return
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return
+      // A screen that is leaving (wiped away, inert) takes no input.
+      if (containerRef.current?.closest('[inert]')) return
       const target = e.target as HTMLElement
       const inOtherControl =
         target.closest('a, button, input, select, textarea, [contenteditable]') && !containerRef.current?.contains(target)

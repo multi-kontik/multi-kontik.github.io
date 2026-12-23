@@ -26,3 +26,23 @@ a:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
 /* Headings take focus only so screen readers land on them; no ring needed. */
 [tabindex='-1']:focus { outline: none; }
 h1 { font-size: 2.5rem; line-height: 1.1; }
+
+/* ---------- Screen transitions (see Stage.tsx) ---------- */
+
+.layer { position: relative; z-index: 1; }
+
+/* During a wipe both screens are pinned to the viewport, so the mask's
+   percentages are viewport percentages and the crest lines up with it. */
+.layer.leaving,
+.layer.entering { position: fixed; inset: 0; overflow: hidden; }
+.layer.leaving.forward { z-index: 0; }
+.layer.leaving.back { z-index: 2; }
+
+.crest {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--foam);
+  clip-path: polygon(0 0, 0 0, 0 0);
+}
