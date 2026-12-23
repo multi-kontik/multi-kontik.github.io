@@ -1,0 +1,404 @@
+.screen {
+  --gutter: clamp(1rem, 5vw, 4rem);
+  --ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  padding: clamp(1.25rem, 5vh, 3rem) var(--gutter) 7rem;
+  background: linear-gradient(200deg, var(--surface) -35%, var(--deep) 30%, var(--abyss) 95%);
+}
+
+/* ---------- Title bar ---------- */
+
+.titlebar {
+  display: inline-block;
+  margin-left: calc(var(--gutter) * -1);
+  padding: 0.55rem 3.2rem 0.7rem calc(var(--gutter) + 0.25rem);
+  background: linear-gradient(to bottom, var(--abyss) calc(100% - 6px), var(--surface) calc(100% - 6px));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 2.4rem) 100%, 0 100%);
+  transform: rotate(-2.5deg);
+  transform-origin: left center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1;
+  color: var(--paper);
+}
+
+/* ---------- Rows ---------- */
+
+.list {
+  transition: opacity 200ms ease;
+}
+
+.dimmed {
+  opacity: 0.3;
+}
+
+.rows {
+  list-style: none;
+  margin: clamp(1.5rem, 5vh, 3rem) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 44rem;
+}
+
+.rows li {
+  margin-left: calc(var(--i) * 0.9rem);
+}
+
+.row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.9rem;
+  min-height: 4.4rem;
+  padding: 0.55rem 3rem 0.55rem 1.2rem;
+  color: var(--foam);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: row-in 380ms var(--ease) both;
+  animation-delay: calc(var(--i) * 50ms);
+}
+
+@keyframes row-in {
+  from {
+    transform: translateX(-120vw);
+  }
+}
+
+.row:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 4px;
+}
+
+.plate,
+.flip,
+.cap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: -1;
+}
+
+.plate,
+.flip {
+  left: 0;
+  right: 0;
+}
+
+.plate {
+  background: rgb(5 11 58 / 0.72);
+  transform: skewX(-14deg);
+}
+
+/* The white face flips up from the middle when the row is selected. */
+.flip {
+  background: var(--paper);
+  transform: skewX(-14deg) scaleY(0);
+  transition: transform 120ms var(--ease);
+}
+
+.cap {
+  right: -0.5rem;
+  width: 1.8rem;
+  background: var(--signal);
+  transform: skewX(-14deg) scaleX(0);
+  transform-origin: right center;
+  transition: transform 120ms var(--ease) 40ms;
+}
+
+.selected .flip {
+  transform: skewX(-14deg) scaleY(1);
+}
+
+.selected .cap {
+  transform: skewX(-14deg) scaleX(1);
+}
+
+.num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: 1.8rem;
+  line-height: 1;
+  text-align: right;
+  color: var(--surface);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.15;
+  color: var(--paper);
+}
+
+.kind {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--foam);
+}
+
+.selected .num {
+  color: var(--signal);
+}
+
+.selected .name,
+.selected .kind {
+  color: var(--abyss);
+}
+
+/* ---------- Detail panel ---------- */
+
+/* The wrapper's drop shadow draws the bright edge along the panel's slant. */
+.panelWrap {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(52rem, 66vw);
+  z-index: 10;
+  filter: drop-shadow(-6px 0 0 var(--surface));
+  animation: panel-in 260ms var(--ease) both;
+}
+
+@keyframes panel-in {
+  from {
+    transform: translateX(105%);
+  }
+}
+
+.panel {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--abyss);
+  clip-path: polygon(5rem 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.panelInner {
+  padding: clamp(2rem, 7vh, 4rem) clamp(1.25rem, 4vw, 3rem) 7rem 6.5rem;
+}
+
+.kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--foam);
+}
+
+.kickerNum {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: 1.4rem;
+  color: var(--surface);
+}
+
+.panelTitle {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 115%;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.02;
+  color: var(--paper);
+}
+
+.lead {
+  margin: 1rem 0 0;
+  max-width: 40rem;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--paper);
+}
+
+.credit {
+  margin: 0.8rem 0 0;
+}
+
+.credit a,
+.links a {
+  color: var(--foam);
+  text-underline-offset: 0.2em;
+}
+
+.links a {
+  font-weight: 600;
+}
+
+.credit a:hover,
+.links a:hover {
+  color: var(--paper);
+}
+
+.body {
+  margin-top: 0.5rem;
+}
+
+.withMedia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.block h3 {
+  margin: 1.8rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--surface);
+}
+
+.block p {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--paper);
+}
+
+/* "What I did" is the part that matters most, so it gets the most room. */
+.feature {
+  padding-left: 1rem;
+  border-left: 4px solid var(--surface);
+}
+
+.feature p {
+  font-size: 1.2rem;
+  line-height: 1.65;
+}
+
+.chips,
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chips li {
+  padding: 0.15rem 0.7rem;
+  font-size: 1rem;
+  color: var(--foam);
+  border: 1.5px solid rgb(168 247 255 / 0.55);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 1.0625rem;
+}
+
+.media {
+  position: sticky;
+  top: 2rem;
+  margin-top: 2.3rem;
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 2px solid rgb(168 247 255 / 0.35);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 760px) {
+  .rows li {
+    margin-left: 0;
+  }
+
+  .row {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    column-gap: 0.7rem;
+    padding: 0.6rem 2.4rem 0.6rem 1rem;
+  }
+
+  .num {
+    font-size: 1.5rem;
+  }
+
+  .panelWrap {
+    width: 100%;
+    filter: none;
+  }
+
+  .panel {
+    clip-path: none;
+  }
+
+  .panelInner {
+    padding: 1.5rem 1.25rem 7rem;
+  }
+
+  .withMedia {
+    display: block;
+  }
+
+  .media {
+    position: static;
+    max-width: 22rem;
+  }
+}
+
+/* ---------- Reduced motion: fades instead of slides ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    animation: none;
+  }
+
+  .flip,
+  .cap {
+    transition: none;
+  }
+
+  .panelWrap {
+    animation: fade-in 150ms ease both;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

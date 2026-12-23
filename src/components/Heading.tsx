@@ -1,13 +1,20 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 
-// The page's h1. It takes focus on mount so keyboard and screen reader users
-// land on the new section after navigation.
-export default function Heading({ children, className }: { children: ReactNode; className?: string }) {
+type Props = {
+  children: ReactNode
+  className?: string
+  level?: 'h1' | 'h2'
+  id?: string
+}
+
+// A view's main heading. It takes focus on mount so keyboard and screen
+// reader users land on the new view after navigation.
+export default function Heading({ children, className, level: Tag = 'h1', id }: Props) {
   const ref = useRef<HTMLHeadingElement>(null)
   useEffect(() => ref.current?.focus({ preventScroll: true }), [])
   return (
-    <h1 ref={ref} tabIndex={-1} className={className}>
+    <Tag ref={ref} tabIndex={-1} className={className} id={id}>
       {children}
-    </h1>
+    </Tag>
   )
 }

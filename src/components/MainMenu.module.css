@@ -149,40 +149,6 @@
   clip-path: var(--edge);
 }
 
-/* ---------- Key hints, bottom right ---------- */
-
-.hints {
-  position: absolute;
-  right: clamp(1rem, 4vw, 3rem);
-  bottom: clamp(1rem, 4vh, 2rem);
-  margin: 0;
-  display: flex;
-  gap: 1.5rem;
-  font-size: 1rem;
-  color: var(--foam);
-  z-index: 2;
-}
-
-.hint kbd {
-  display: inline-block;
-  margin-right: 0.35rem;
-  padding: 0.1rem 0.55rem;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 800;
-  font-size: 1rem;
-  color: var(--abyss);
-  background: var(--foam);
-  transform: skewX(-12deg);
-}
-
-/* Touch screens have no Enter or Esc. Sections show a Back button instead. */
-@media (hover: none) and (pointer: coarse) {
-  .hints {
-    display: none;
-  }
-}
-
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 640px) {

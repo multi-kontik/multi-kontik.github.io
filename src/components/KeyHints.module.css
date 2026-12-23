@@ -1,0 +1,67 @@
+.hints {
+  position: fixed;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: clamp(1rem, 4vh, 2rem);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.45rem 1.1rem 0.45rem 1.4rem;
+  font-size: 1rem;
+  color: var(--foam);
+  /* A dark plate keeps the hints readable over panel text. */
+  background: var(--abyss);
+  clip-path: polygon(0.6rem 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--foam);
+  text-decoration: none;
+}
+
+.hint kbd {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--abyss);
+  background: var(--foam);
+  transform: skewX(-12deg);
+}
+
+a.hint:hover kbd {
+  background: var(--paper);
+}
+
+/* Touch screens have no keys: hide the hints, keep a real Back button. */
+@media (hover: none) and (pointer: coarse) {
+  .keysOnly,
+  .enter,
+  .back kbd {
+    display: none;
+  }
+
+  .hints {
+    padding: 0;
+    background: none;
+  }
+
+  .back {
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    font-stretch: 115%;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: var(--abyss);
+    background: var(--foam);
+    clip-path: polygon(0.8rem 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
+  }
+}

@@ -1,6 +1,8 @@
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useCallback, useRef, type CSSProperties } from 'react'
 import { menu, site, ui } from '../content'
+import { useListNav } from '../useListNav'
 import Heading from './Heading'
+import KeyHints from './KeyHints'
 import styles from './MainMenu.module.css'
 
 type Point = [x: number, y: number]
@@ -37,19 +39,6 @@ function lookStyle(look: Look): CSSProperties {
   } as CSSProperties
 }
 
-// Last pointer position the window saw. When the menu re-renders under a
-// resting mouse, the browser sends a hover event at the same spot; comparing
-// against this ignores it, so the selection stays where the user left it.
-let lastPointer = { x: NaN, y: NaN }
-if (typeof window !== 'undefined') {
-  // Bubble phase, so item handlers below see the previous position first.
-  window.addEventListener('pointermove', (e) => {
-    lastPointer = { x: e.clientX, y: e.clientY }
-  })
-}
-const pointerMoved = (e: { clientX: number; clientY: number }) =>
-  e.clientX !== lastPointer.x || e.clientY !== lastPointer.y
-
 type Props = {
   selected: number
   onSelect: (index: number) => void
@@ -59,30 +48,17 @@ export default function MainMenu({ selected, onSelect }: Props) {
   const navRef = useRef<HTMLElement>(null)
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([])
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return
-      const target = e.target as HTMLElement
-      // Leave other controls (future sound toggle, Quick view link) alone.
-      const inOtherControl = target.closest('a, button, input, select, textarea') && !navRef.current?.contains(target)
-      if (inOtherControl) return
-
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        e.preventDefault()
-        const step = e.key === 'ArrowDown' ? 1 : -1
-        const next = (selected + step + menu.length) % menu.length
-        onSelect(next)
-        linkRefs.current[next]?.focus()
-      } else if (e.key === 'Enter') {
-        // Confirm whatever is selected, even if the mouse moved the selection
-        // away from the focused link: one selection state for all inputs.
-        e.preventDefault()
-        window.location.hash = `#/${menu[selected].id}`
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [selected, onSelect])
+  const confirm = useCallback((i: number) => {
+    window.location.hash = `#/${menu[i].id}`
+  }, [])
+  const itemProps = useListNav({
+    count: menu.length,
+    selected,
+    onSelect,
+    onConfirm: confirm,
+    containerRef: navRef,
+    itemRefs: linkRefs,
+  })
 
   return (
     <main className={styles.screen}>
@@ -102,17 +78,7 @@ export default function MainMenu({ selected, onSelect }: Props) {
                 href={`#/${item.id}`}
                 className={i === selected ? `${styles.item} ${styles.selected}` : styles.item}
                 aria-current={i === selected ? 'true' : undefined}
-                onPointerMove={(e) => {
-                  if (e.pointerType !== 'mouse' || i === selected || !pointerMoved(e)) return
-                  onSelect(i)
-                  // If the keyboard was in the menu, bring focus along so the
-                  // focus ring and the wedge never point at different items.
-                  if (navRef.current?.contains(document.activeElement)) {
-                    linkRefs.current[i]?.focus({ preventScroll: true })
-                  }
-                }}
-                onPointerDown={() => onSelect(i)}
-                onFocus={() => onSelect(i)}
+                {...itemProps(i)}
               >
                 <span className={styles.edge} aria-hidden="true" />
                 <span className={styles.wedge} aria-hidden="true" />
@@ -126,13 +92,7 @@ export default function MainMenu({ selected, onSelect }: Props) {
         </ul>
       </nav>
 
-      <p className={styles.hints}>
-        {ui.keyHints.map((h) => (
-          <span key={h.key} className={styles.hint}>
-            <kbd>{h.key}</kbd> {h.label}
-          </span>
-        ))}
-      </p>
+      <KeyHints />
     </main>
   )
 }

@@ -39,6 +39,13 @@ export const ui = {
     { key: 'Enter', label: 'Confirm' },
     { key: 'Esc', label: 'Back' },
   ],
+  project: {
+    problem: 'Problem',
+    whatIDid: 'What I did',
+    stack: 'Stack',
+    result: 'Result',
+    links: 'Links',
+  },
 }
 
 export const projects: Project[] = [
@@ -58,7 +65,6 @@ export const projects: Project[] = [
     whatIDid:
       'I started from a tutorial by Dave Ebbelaar and designed four parts of my own, using Claude Code to help build them. A shared Source interface lets the pipeline treat every site the same way. In the ranking, the model only scores each story, and my code does the sorting and handles any story the model skips or makes up. Sent stories are recorded so later runs leave them out. The test suite mocks every outside service, so it runs without any API keys.',
     stack: ['Python', 'PostgreSQL', 'SQLAlchemy', 'OpenAI API', 'Docker', 'Resend', 'pytest'],
-    result: 'Working end to end. Runs on demand; weekly scheduling is next.',
     images: [
       {
         src: '/images/ai-news-digest-email.jpg',

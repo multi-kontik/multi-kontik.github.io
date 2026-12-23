@@ -3,64 +3,7 @@ import { about, contact, menu, projects, skills, ui } from './content'
 import { useRoute } from './router'
 import Heading from './components/Heading'
 import MainMenu from './components/MainMenu'
-
-function Projects({ detail }: { detail?: string }) {
-  const p = projects.find((x) => x.id === detail)
-  if (p) {
-    return (
-      <>
-        <Heading>{p.title}</Heading>
-        <p>{p.kind}</p>
-        {p.credit && (
-          <p>
-            <a href={p.credit.href}>{p.credit.text}</a>
-          </p>
-        )}
-        {p.status && <p>Status: {p.status}</p>}
-        {p.problem && (
-          <>
-            <h2>Problem</h2>
-            <p>{p.problem}</p>
-          </>
-        )}
-        <h2>What I did</h2>
-        <p>{p.whatIDid}</p>
-        <h2>Stack</h2>
-        <p>{p.stack.join(', ')}</p>
-        {p.result && (
-          <>
-            <h2>Result</h2>
-            <p>{p.result}</p>
-          </>
-        )}
-        {p.images?.map((img) => (
-          <img key={img.src} src={img.src} alt={img.alt} width={640} loading="lazy" />
-        ))}
-        {p.links.length > 0 && (
-          <ul>
-            {p.links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </>
-    )
-  }
-  return (
-    <>
-      <Heading>Projects</Heading>
-      <ol>
-        {projects.map((x) => (
-          <li key={x.id}>
-            <a href={`#/projects/${x.id}`}>{x.title}</a> <span>{x.kind}</span>
-          </li>
-        ))}
-      </ol>
-    </>
-  )
-}
+import Projects from './components/Projects'
 
 function Skills() {
   return (
@@ -118,6 +61,14 @@ export default function App() {
     if (i >= 0) setSelected(i)
   }, [section])
 
+  // Same for the project list: closing a project leaves its row selected.
+  const [project, setProject] = useState(0)
+  const onSelectProject = useCallback((i: number) => setProject(i), [])
+  useEffect(() => {
+    const i = projects.findIndex((p) => p.id === detail)
+    if (i >= 0) setProject(i)
+  }, [detail])
+
   // Esc goes up one level: detail to list, section to menu.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -131,8 +82,7 @@ export default function App() {
   let page
   switch (section) {
     case 'projects':
-      page = <Projects detail={detail} />
-      break
+      return <Projects detail={detail} selected={project} onSelect={onSelectProject} />
     case 'skills':
       page = <Skills />
       break
