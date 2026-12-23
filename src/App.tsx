@@ -43,14 +43,25 @@ function Projects({ detail }: { detail?: string }) {
           </p>
         )}
         {p.status && <p>Status: {p.status}</p>}
-        <h2>Problem</h2>
-        <p>{p.problem}</p>
+        {p.problem && (
+          <>
+            <h2>Problem</h2>
+            <p>{p.problem}</p>
+          </>
+        )}
         <h2>What I did</h2>
         <p>{p.whatIDid}</p>
         <h2>Stack</h2>
         <p>{p.stack.join(', ')}</p>
-        <h2>Result</h2>
-        <p>{p.result}</p>
+        {p.result && (
+          <>
+            <h2>Result</h2>
+            <p>{p.result}</p>
+          </>
+        )}
+        {p.images?.map((img) => (
+          <img key={img.src} src={img.src} alt={img.alt} width={640} loading="lazy" />
+        ))}
         {p.links.length > 0 && (
           <ul>
             {p.links.map((l) => (
@@ -115,7 +126,7 @@ function Contact() {
         <li>Email: <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
         <li>GitHub: <a href={contact.github}>{contact.github}</a></li>
         <li>LinkedIn: <a href={contact.linkedin}>{contact.linkedin}</a></li>
-        <li>Resume (PDF): {contact.resume}</li>
+        <li><a href={contact.resume}>Resume (PDF)</a></li>
       </ul>
     </>
   )

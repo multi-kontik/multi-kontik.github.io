@@ -6,14 +6,15 @@ export type Project = {
   title: string
   kind: string
   summary: string
-  problem: string
+  problem?: string
   whatIDid: string
   stack: string[]
-  result: string
+  result?: string
   links: { label: string; href: string }[]
   skills: string[]
   credit?: { text: string; href: string }
   status?: string
+  images?: { src: string; alt: string }[]
 }
 
 export const site = {
@@ -49,6 +50,12 @@ export const projects: Project[] = [
       'I started from a tutorial by Dave Ebbelaar and designed four parts of my own, using Claude Code to help build them. A shared Source interface lets the pipeline treat every site the same way. In the ranking, the model only scores each story, and my code does the sorting and handles any story the model skips or makes up. Sent stories are recorded so later runs leave them out. The test suite mocks every outside service, so it runs without any API keys.',
     stack: ['Python', 'PostgreSQL', 'SQLAlchemy', 'OpenAI API', 'Docker', 'Resend', 'pytest'],
     result: 'Working end to end. Runs on demand; weekly scheduling is next.',
+    images: [
+      {
+        src: '/images/ai-news-digest-email.jpg',
+        alt: 'The top of a real digest email: a short summary of the day, then the first ranked story.',
+      },
+    ],
     links: [
       { label: 'Code on GitHub', href: 'https://github.com/multi-kontik/ai-news-aggregator' },
     ],
@@ -68,6 +75,18 @@ export const projects: Project[] = [
     result: 'No experiments were run, so there are no results to report.',
     links: [],
     skills: [],
+  },
+  {
+    id: 'student-performance',
+    title: 'Student Performance Prediction',
+    kind: 'CSC311 team project',
+    summary: 'Predicting whether a student will answer a question correctly, using k-nearest neighbours.',
+    problem: 'Predict whether a student will answer a given question correctly.',
+    whatIDid:
+      'I implemented user-based and item-based k-nearest neighbours for the prediction, and tuned k on validation data.',
+    stack: ['Python', 'NumPy'],
+    links: [],
+    skills: ['Python', 'NumPy'],
   },
   {
     id: 'token-ring-ipc',
@@ -101,11 +120,9 @@ export const projects: Project[] = [
     title: 'RateMyMusic',
     kind: 'CSC207 team project',
     summary: 'A Java application for songs, users and reviews, built with Clean Architecture.',
-    problem: 'TODO: the problem the app solves.',
     whatIDid:
       'In a team of six, I built the REST data access layer for songs, users and reviews. I also implemented and tested the review upvote feature, from the controller down to the database.',
     stack: ['Java', 'Clean Architecture', 'JUnit'],
-    result: 'TODO',
     links: [],
     skills: ['Java', 'Git'],
   },
@@ -132,5 +149,5 @@ export const contact = {
   email: 'bbayraa0998@gmail.com',
   github: 'https://github.com/multi-kontik',
   linkedin: 'https://www.linkedin.com/in/erdenebayar-battsengel-1005b932b/',
-  resume: 'TODO',
+  resume: '/Aaron_Battsengel_CV.pdf',
 }

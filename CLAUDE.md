@@ -77,22 +77,23 @@ All copy lives in `src/content.ts`. Components never hard-code it. Never invent 
 - Co-founder of the Ilgeelt Association, a non-profit supporting scholarship recipients
 
 **Projects (draft order, confirm with Aaron)**
-1. **AI News Digest**, personal project, Python, Postgres, Docker, LLM APIs (TODO: confirm the stack matches Aaron's version).
+1. **AI News Digest**, personal project. Python, PostgreSQL, SQLAlchemy, OpenAI API, Docker, Resend, pytest (confirmed).
    - Copy: "A pipeline that collects AI news from YouTube and company blogs, summarizes each item with an LLM, ranks it against a reader's interests and emails the best ones as a digest."
    - Status: "Working end to end. Runs on demand; weekly scheduling is next." Change this only once the schedule is actually live
    - Credit line, always shown: "Built by following Dave Ebbelaar's GenAI project course" with a link to https://www.youtube.com/watch?v=E8zpgNPx8jE
-   - TODO: what Aaron changed or added himself. Give this the most space on the detail panel
-   - TODO: screenshot of a real digest email with private addresses hidden, repo link
+   - "What I did" (Aaron's own additions) gets the most space on the detail panel
+   - Screenshot: `public/images/ai-news-digest-email.jpg` (cropped, no addresses). Repo: https://github.com/multi-kontik/ai-news-aggregator
 2. **Deepfake detection methodology**, PRISM undergraduate research. Literature review, proposal and experiment design (H.264 compression vs spatial and temporal detectors). This was methodology work and NO experiments were run. Say so plainly and never imply results
-3. **Token-ring IPC system**, C on Linux (CSC209), a multi-process text analyser with a ring of 8 workers
-4. **Hack The Future 2025**, hackathon. Product resale platform, Python backend using the Gemini and GPT APIs, frontend taken from Figma to HTML/CSS, 36 hours
-5. **RateMyMusic**, Java Clean Architecture app (CSC207), 6-person team. Aaron built the REST data access layer and the review upvote feature. TODO: what the app is for, outcome
+3. **Student Performance Prediction**, CSC311 team project. Python, NumPy. User- and item-based k-nearest neighbours, k tuned on validation data
+4. **Token-ring IPC system**, C on Linux (CSC209), a multi-process text analyser with a ring of 8 workers
+5. **Hack The Future 2025**, hackathon. Product resale platform, Python backend using the Gemini and GPT APIs, frontend taken from Figma to HTML/CSS, 36 hours
+6. **RateMyMusic**, Java Clean Architecture app (CSC207), 6-person team. Aaron built the REST data access layer and the review upvote feature. Problem and result are hidden on purpose
 
 GTA crime data explorer and Trust in Microsoft Copilot are left out of the portfolio (not on the CV). Aaron's CV is the source of truth for project facts.
 
 Coursework: describe it freely, but do not publish or link source code unless Aaron confirms the course allows it.
 
-**Skills:** Python, C, Java, R, HTML/CSS, NumPy, LLM APIs, Git, Linux (add PostgreSQL and Docker once confirmed)
+**Skills:** Python, C, Java, R, HTML/CSS, NumPy, LLM APIs, Git, Linux, PostgreSQL, Docker
 
 **Voice:** earnest, plain, first person. No buzzwords, no em dashes.
 
