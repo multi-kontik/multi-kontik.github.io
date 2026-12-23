@@ -4,6 +4,7 @@ import { prefersReducedMotion, splashCrestFrames, splashFrames, toKeyframes } fr
 import { useListNav } from '../useListNav'
 import Heading from './Heading'
 import KeyHints from './KeyHints'
+import Scene from './Scene'
 import styles from './MainMenu.module.css'
 
 type Point = [x: number, y: number]
@@ -45,6 +46,8 @@ type Props = {
   onSelect: (index: number) => void
   /** Play the intro: white screen, items appear in turn, a splash wipes down. */
   intro?: boolean
+  /** Hold the intro on its white screen (while the loader is up). */
+  introPaused?: boolean
   onIntroDone?: () => void
 }
 
@@ -55,7 +58,7 @@ const SPLASH: KeyframeAnimationOptions = {
   fill: 'both',
 }
 
-export default function MainMenu({ selected, onSelect, intro = false, onIntroDone }: Props) {
+export default function MainMenu({ selected, onSelect, intro = false, introPaused = false, onIntroDone }: Props) {
   const navRef = useRef<HTMLElement>(null)
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([])
 
@@ -77,13 +80,13 @@ export default function MainMenu({ selected, onSelect, intro = false, onIntroDon
   const splashCrestRef = useRef<HTMLDivElement>(null)
   const [run, setRun] = useState(false)
   useEffect(() => {
-    if (!intro) return
+    if (!intro || introPaused) return
     let live = true
     Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 400))]).then(() => live && setRun(true))
     return () => {
       live = false
     }
-  }, [intro])
+  }, [intro, introPaused])
   useEffect(() => {
     const el = introRef.current
     if (!run || !el) return
@@ -100,6 +103,7 @@ export default function MainMenu({ selected, onSelect, intro = false, onIntroDon
 
   return (
     <main className={styles.screen}>
+      <Scene view="menu" />
       <header className={styles.nameplate}>
         <Heading className={styles.name}>{site.name}</Heading>
         <p className={styles.tagline}>{site.tagline}</p>

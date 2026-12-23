@@ -8,7 +8,7 @@ const title = menu.find((m) => m.id === 'about')!.label
 export default function About() {
   const e = about.education
   return (
-    <Section title={title} angle={235} confirm={false}>
+    <Section title={title} view="about" confirm={false}>
       <div className={styles.layout}>
         <article className={styles.panel}>
           <div className={styles.photo}>

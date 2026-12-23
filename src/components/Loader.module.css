@@ -1,0 +1,51 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: linear-gradient(170deg, var(--surface) -20%, var(--deep) 45%, var(--abyss) 100%);
+}
+
+.corner {
+  position: absolute;
+  right: clamp(1.25rem, 5vw, 3.5rem);
+  bottom: clamp(1.25rem, 6vh, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  transform: rotate(-4deg);
+  transform-origin: right bottom;
+}
+
+.text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--foam);
+}
+
+.track {
+  display: block;
+  width: 12rem;
+  height: 6px;
+  background: rgb(168 247 255 / 0.22);
+  transform: skewX(-20deg);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--foam);
+  transform-origin: left center;
+  transition: transform 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

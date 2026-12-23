@@ -1,9 +1,10 @@
 .screen {
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
   min-height: 100dvh;
   overflow: hidden;
-  background: linear-gradient(165deg, var(--surface) -25%, var(--deep) 38%, var(--abyss) 100%);
+  background: var(--abyss);
 }
 
 /* A dark slanted band behind the menu: hard angle, and contrast for the type. */
@@ -46,12 +47,12 @@
   color: var(--foam);
 }
 
-/* ---------- Quick view, bottom left ---------- */
+/* ---------- Quick view, top left ---------- */
 
 .quick {
   position: absolute;
   left: clamp(1rem, 4vw, 3rem);
-  bottom: clamp(1rem, 4vh, 2rem);
+  top: clamp(1rem, 4vh, 2.5rem);
   z-index: 2;
   padding: 0.5rem 0;
   font-size: 1rem;
@@ -174,6 +175,12 @@
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 640px) {
+  /* The name fills the top; Quick view sits above the sound toggle. */
+  .quick {
+    top: auto;
+    bottom: calc(clamp(1rem, 4vh, 2rem) + 3.25rem);
+  }
+
   .menu {
     left: 3vw;
     right: 3vw;

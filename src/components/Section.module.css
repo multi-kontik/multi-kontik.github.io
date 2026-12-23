@@ -1,9 +1,10 @@
 .screen {
   --gutter: clamp(1rem, 5vw, 4rem);
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
   padding: clamp(1.25rem, 5vh, 3rem) var(--gutter) 7rem;
-  background: linear-gradient(var(--angle), var(--surface) -35%, var(--deep) 30%, var(--abyss) 95%);
+  background: var(--abyss);
 }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { menu, projects, skills, ui } from '../content'
+import { play } from '../sound'
 import { useListNav } from '../useListNav'
 import Section from './Section'
 import styles from './Skills.module.css'
@@ -25,6 +26,7 @@ export default function Skills() {
   linkRefs.current.length = links.length
 
   const switchTab = useCallback((next: number, focusTab: boolean) => {
+    play('move')
     setTab(next)
     setSelected(0)
     if (focusTab) tabRefs.current[next]?.focus()
@@ -66,7 +68,7 @@ export default function Skills() {
 
   let index = 0
   return (
-    <Section title={title} angle={160} hints={[ui.tabHint]}>
+    <Section title={title} view="skills" hints={[ui.tabHint]}>
       <div className={styles.tabs} role="tablist" aria-label={ui.skills.tabsLabel}>
         {skills.tabs.map((t, i) => (
           <button

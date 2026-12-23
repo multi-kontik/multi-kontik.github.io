@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { contact, menu, ui } from '../content'
+import { play } from '../sound'
 import { useListNav } from '../useListNav'
 import Section from './Section'
 import styles from './Contact.module.css'
@@ -56,7 +57,9 @@ export default function Contact() {
   }, [copy])
 
   const copyEmail = useCallback(async () => {
-    setCopy((await copyText(contact.email)) ? 'done' : 'failed')
+    const ok = await copyText(contact.email)
+    if (ok) play('confirm')
+    setCopy(ok ? 'done' : 'failed')
   }, [])
 
   // Enter does what a click on the selected row does.
@@ -71,7 +74,7 @@ export default function Contact() {
   })
 
   return (
-    <Section title={title} angle={140}>
+    <Section title={title} view="contact">
       <div className={styles.inbox}>
         <div className={styles.head}>
           <span className={styles.headTitle}>{C.inbox}</span>

@@ -1,0 +1,29 @@
+/* Fixed behind its screen's content (screens use isolation: isolate). */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--abyss);
+}
+
+/* Larger than the screen so a rotated, zoomed crop never shows an edge. */
+.world {
+  position: absolute;
+  inset: -12%;
+  transform-origin: 50% 50%;
+}
+
+.svg,
+.world canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tint {
+  position: absolute;
+  inset: 0;
+}

@@ -39,8 +39,8 @@ a.hint:hover kbd {
   background: var(--paper);
 }
 
-/* Touch screens have no keys: hide the hints, keep a real Back button. */
-@media (hover: none) and (pointer: coarse) {
+/* Touch screens and narrow windows: hide the hints, keep a real Back button. */
+@media (hover: none) and (pointer: coarse), (max-width: 640px) {
   .keysOnly,
   .enter,
   .back kbd {

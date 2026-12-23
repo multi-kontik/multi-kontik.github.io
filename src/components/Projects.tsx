@@ -3,6 +3,7 @@ import { menu, projects, ui, type Project } from '../content'
 import { useListNav } from '../useListNav'
 import Heading from './Heading'
 import KeyHints from './KeyHints'
+import Scene from './Scene'
 import TitleBar from './TitleBar'
 import styles from './Projects.module.css'
 
@@ -54,6 +55,7 @@ export default function Projects({ detail, selected, onSelect }: Props) {
 
   return (
     <main className={styles.screen}>
+      <Scene view="projects" />
       <div ref={listRef} className={open ? `${styles.list} ${styles.dimmed}` : styles.list}>
         <TitleBar>{title}</TitleBar>
 

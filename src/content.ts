@@ -36,6 +36,8 @@ export const ui = {
   menuLabel: 'Main menu',
   back: 'Back',
   quickView: 'Quick view',
+  loading: 'NOW LOADING',
+  sound: { label: 'Sound', on: 'On', off: 'Off' },
   keyHints: [
     { key: 'Enter', label: 'Confirm' },
     { key: 'Esc', label: 'Back' },

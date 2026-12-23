@@ -1,4 +1,5 @@
 import { useEffect, type PointerEvent as ReactPointerEvent, type RefObject } from 'react'
+import { play } from './sound'
 
 // Last pointer position the window saw. When a list re-renders under a resting
 // mouse, the browser sends a hover event at the same spot; comparing against
@@ -41,6 +42,7 @@ export function useListNav({ count, selected, onSelect, onConfirm, containerRef,
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault()
         const next = (selected + (e.key === 'ArrowDown' ? 1 : -1) + count) % count
+        if (next !== selected) play('move')
         onSelect(next)
         itemRefs.current?.[next]?.focus()
       } else if (e.key === 'Enter') {
@@ -60,6 +62,7 @@ export function useListNav({ count, selected, onSelect, onConfirm, containerRef,
     onPointerMove: (e: ReactPointerEvent) => {
       const moved = e.clientX !== lastPointer.x || e.clientY !== lastPointer.y
       if (e.pointerType !== 'mouse' || i === selected || !moved) return
+      play('move')
       onSelect(i)
       // If the keyboard was in the list, bring focus along so the focus ring
       // and the selection never point at different items.

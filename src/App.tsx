@@ -1,15 +1,34 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { menu, projects } from './content'
 import { useRoute } from './router'
+import { play } from './sound'
 import About from './components/About'
 import Contact from './components/Contact'
+import Loader from './components/Loader'
 import MainMenu from './components/MainMenu'
 import Projects from './components/Projects'
 import QuickView from './components/QuickView'
 import Skills from './components/Skills'
+import SoundToggle from './components/SoundToggle'
 import Stage from './components/Stage'
 
 const INTRO_KEY = 'intro-seen'
+const LOADED_KEY = 'loaded'
+
+const seen = (key: string) => {
+  try {
+    return !!sessionStorage.getItem(key)
+  } catch {
+    return false
+  }
+}
+const markSeen = (key: string) => {
+  try {
+    sessionStorage.setItem(key, '1')
+  } catch {
+    // Storage blocked: it just shows again next time.
+  }
+}
 
 export default function App() {
   const route = useRoute()
@@ -34,22 +53,31 @@ export default function App() {
 
   // The menu intro plays once per browser tab session, and only when the
   // visit starts on the menu.
-  const [intro, setIntro] = useState(() => {
-    if (section) return false
-    try {
-      return !sessionStorage.getItem(INTRO_KEY)
-    } catch {
-      return false
-    }
-  })
+  const [intro, setIntro] = useState(() => !section && !seen(INTRO_KEY))
+  // The loader shows on the first visit in a session, whatever the page.
+  const [loading, setLoading] = useState(() => !seen(LOADED_KEY))
   useEffect(() => {
-    try {
-      sessionStorage.setItem(INTRO_KEY, '1')
-    } catch {
-      // Storage blocked: the intro just plays again next time.
-    }
+    markSeen(INTRO_KEY)
+    markSeen(LOADED_KEY)
   }, [])
   const endIntro = useCallback(() => setIntro(false), [])
+  const endLoading = useCallback(() => setLoading(false), [])
+
+  // Navigation sounds: deeper is confirm, shallower is back; a change of
+  // section also gets the wipe's splash.
+  const prevRoute = useRef(route)
+  useEffect(() => {
+    const [ps = '', pd] = prevRoute.current
+    prevRoute.current = route
+    const s = section ?? ''
+    if (ps !== s) {
+      const back = s === ''
+      play(back ? 'back' : 'confirm')
+      play(back ? 'whooshBack' : 'whoosh')
+    } else if (pd !== detail) {
+      play(detail ? 'confirm' : 'back')
+    }
+  }, [route, section, detail])
 
   // Esc goes up one level: detail to list, section to menu.
   useEffect(() => {
@@ -74,9 +102,23 @@ export default function App() {
       case 'quick':
         return <QuickView />
       default:
-        return <MainMenu selected={selected} onSelect={onSelect} intro={intro} onIntroDone={endIntro} />
+        return (
+          <MainMenu
+            selected={selected}
+            onSelect={onSelect}
+            intro={intro}
+            introPaused={loading}
+            onIntroDone={endIntro}
+          />
+        )
     }
   }
 
-  return <Stage route={route} render={render} />
+  return (
+    <>
+      <Stage route={route} render={render} />
+      {section !== 'quick' && <SoundToggle />}
+      {loading && <Loader onDone={endLoading} />}
+    </>
+  )
 }
