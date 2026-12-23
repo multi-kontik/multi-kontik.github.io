@@ -12,6 +12,8 @@ export type Project = {
   result: string
   links: { label: string; href: string }[]
   skills: string[]
+  credit?: { text: string; href: string }
+  status?: string
 }
 
 export const site = {
@@ -30,6 +32,28 @@ export const menu = [
 export type SectionId = (typeof menu)[number]['id']
 
 export const projects: Project[] = [
+  {
+    id: 'ai-news-digest',
+    title: 'AI News Digest',
+    kind: 'Personal project',
+    summary:
+      "A pipeline that collects AI news from YouTube and company blogs, summarizes each item with an LLM, ranks it against a reader's interests and emails the best ones as a digest.",
+    status: 'Working end to end. Runs on demand; weekly scheduling is next.',
+    credit: {
+      text: "Built by following Dave Ebbelaar's GenAI project course",
+      href: 'https://www.youtube.com/watch?v=E8zpgNPx8jE',
+    },
+    problem:
+      'AI news is spread across blogs and YouTube channels, and most of it is not relevant to me. I wanted one short email with only the stories worth my time.',
+    whatIDid:
+      'I started from a tutorial by Dave Ebbelaar and designed four parts of my own, using Claude Code to help build them. A shared Source interface lets the pipeline treat every site the same way. In the ranking, the model only scores each story, and my code does the sorting and handles any story the model skips or makes up. Sent stories are recorded so later runs leave them out. The test suite mocks every outside service, so it runs without any API keys.',
+    stack: ['Python', 'PostgreSQL', 'SQLAlchemy', 'OpenAI API', 'Docker', 'Resend', 'pytest'],
+    result: 'Working end to end. Runs on demand; weekly scheduling is next.',
+    links: [
+      { label: 'Code on GitHub', href: 'https://github.com/multi-kontik/ai-news-aggregator' },
+    ],
+    skills: ['Python', 'LLM APIs', 'PostgreSQL', 'Docker', 'Git'],
+  },
   {
     id: 'deepfake-detection',
     title: 'Deepfake detection methodology',
@@ -110,7 +134,7 @@ export const skills = {
   tabs: [
     { id: 'languages', label: 'Languages', items: ['Python', 'C', 'Java', 'R', 'HTML/CSS'] },
     { id: 'ml-data', label: 'ML & Data', items: ['NumPy', 'LLM APIs'] },
-    { id: 'systems', label: 'Systems', items: ['Linux', 'Git'] },
+    { id: 'systems', label: 'Systems', items: ['Linux', 'Git', 'PostgreSQL', 'Docker'] },
     { id: 'web', label: 'Web', items: ['HTML/CSS'] },
   ],
 }

@@ -37,6 +37,12 @@ function Projects({ detail }: { detail?: string }) {
       <>
         <Heading>{p.title}</Heading>
         <p>{p.kind}</p>
+        {p.credit && (
+          <p>
+            <a href={p.credit.href}>{p.credit.text}</a>
+          </p>
+        )}
+        {p.status && <p>Status: {p.status}</p>}
         <h2>Problem</h2>
         <p>{p.problem}</p>
         <h2>What I did</h2>
