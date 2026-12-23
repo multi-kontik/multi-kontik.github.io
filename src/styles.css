@@ -1,0 +1,24 @@
+:root {
+  --abyss: #050b3a;
+  --deep: #0b2fb8;
+  --surface: #2fb4f5;
+  --foam: #a8f7ff;
+  --paper: #ffffff;
+  --signal: #e8112d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(var(--deep), var(--abyss));
+  color: var(--paper);
+  font: 18px/1.6 system-ui, sans-serif;
+}
+
+main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem; }
+a { color: var(--foam); }
+a:focus-visible, h1:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+h1 { font-size: 2.5rem; line-height: 1.1; }
+nav ul { list-style: none; padding: 0; font-size: 1.5rem; font-weight: 700; }
