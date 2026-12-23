@@ -1,4 +1,6 @@
 :root {
+  --font-display: 'Archivo Variable', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Archivo Variable', system-ui, sans-serif;
   --abyss: #050b3a;
   --deep: #0b2fb8;
   --surface: #2fb4f5;
@@ -14,12 +16,13 @@ body {
   min-height: 100vh;
   background: linear-gradient(var(--deep), var(--abyss));
   color: var(--paper);
-  font: 18px/1.6 system-ui, sans-serif;
+  font: 18px/1.6 var(--font-body);
 }
 
-main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem; }
+.plain { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem; }
 a { color: var(--foam); }
 img { max-width: 100%; height: auto; display: block; margin-top: 1.5rem; }
-a:focus-visible, h1:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+/* Headings take focus only so screen readers land on them; no ring needed. */
+[tabindex='-1']:focus { outline: none; }
 h1 { font-size: 2.5rem; line-height: 1.1; }
-nav ul { list-style: none; padding: 0; font-size: 1.5rem; font-weight: 700; }

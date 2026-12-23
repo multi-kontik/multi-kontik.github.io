@@ -32,6 +32,15 @@ export const menu = [
 
 export type SectionId = (typeof menu)[number]['id']
 
+export const ui = {
+  menuLabel: 'Main menu',
+  back: 'Back',
+  keyHints: [
+    { key: 'Enter', label: 'Confirm' },
+    { key: 'Esc', label: 'Back' },
+  ],
+}
+
 export const projects: Project[] = [
   {
     id: 'ai-news-digest',

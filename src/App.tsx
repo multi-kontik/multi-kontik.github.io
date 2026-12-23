@@ -1,34 +1,8 @@
-import { useEffect, useRef } from 'react'
-import { about, contact, menu, projects, site, skills } from './content'
+import { useCallback, useEffect, useState } from 'react'
+import { about, contact, menu, projects, skills, ui } from './content'
 import { useRoute } from './router'
-
-function Heading({ children }: { children: string }) {
-  const ref = useRef<HTMLHeadingElement>(null)
-  useEffect(() => ref.current?.focus(), [])
-  return (
-    <h1 ref={ref} tabIndex={-1}>
-      {children}
-    </h1>
-  )
-}
-
-function Home() {
-  return (
-    <>
-      <Heading>{site.name}</Heading>
-      <p>{site.tagline}</p>
-      <nav aria-label="Sections">
-        <ul>
-          {menu.map((m) => (
-            <li key={m.id}>
-              <a href={`#/${m.id}`}>{m.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </>
-  )
-}
+import Heading from './components/Heading'
+import MainMenu from './components/MainMenu'
 
 function Projects({ detail }: { detail?: string }) {
   const p = projects.find((x) => x.id === detail)
@@ -134,6 +108,26 @@ function Contact() {
 
 export default function App() {
   const [section, detail] = useRoute()
+
+  // Menu selection lives here so it survives a trip into a section:
+  // coming back from Skills leaves Skills selected.
+  const [selected, setSelected] = useState(0)
+  const onSelect = useCallback((i: number) => setSelected(i), [])
+  useEffect(() => {
+    const i = menu.findIndex((m) => m.id === section)
+    if (i >= 0) setSelected(i)
+  }, [section])
+
+  // Esc goes up one level: detail to list, section to menu.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || !section) return
+      window.location.hash = detail ? `#/${section}` : '#/'
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [section, detail])
+
   let page
   switch (section) {
     case 'projects':
@@ -149,15 +143,13 @@ export default function App() {
       page = <Contact />
       break
     default:
-      page = <Home />
+      return <MainMenu selected={selected} onSelect={onSelect} />
   }
   return (
-    <main>
-      {section && (
-        <p>
-          <a href="#/">Back</a>
-        </p>
-      )}
+    <main className="plain">
+      <p>
+        <a href={detail ? `#/${section}` : '#/'}>{ui.back}</a>
+      </p>
       {page}
     </main>
   )
