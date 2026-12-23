@@ -88,7 +88,7 @@ All copy lives in `src/content.ts`. Components never hard-code it. Never invent 
 4. **Hack The Future 2025**, hackathon. Product resale platform, Python backend using the Gemini and GPT APIs, frontend taken from Figma to HTML/CSS, 36 hours
 5. **RateMyMusic**, Java Clean Architecture app (CSC207), 6-person team. Aaron built the REST data access layer and the review upvote feature. TODO: what the app is for, outcome
 
-GTA crime data explorer and Trust in Microsoft Copilot are left out of the portfolio (not on the CV). `Aaron_CV.tex` is the source of truth for project facts.
+GTA crime data explorer and Trust in Microsoft Copilot are left out of the portfolio (not on the CV). Aaron's CV is the source of truth for project facts.
 
 Coursework: describe it freely, but do not publish or link source code unless Aaron confirms the course allows it.
 
