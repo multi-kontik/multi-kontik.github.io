@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { menu, projects } from './content'
+import { menu, projects, site, ui } from './content'
 import { useRoute } from './router'
 import { play } from './sound'
 import About from './components/About'
@@ -78,6 +78,13 @@ export default function App() {
       play(detail ? 'confirm' : 'back')
     }
   }, [route, section, detail])
+
+  // Tab title follows the page, so history and screen readers say where you are.
+  useEffect(() => {
+    const p = section === 'projects' ? projects.find((x) => x.id === detail) : undefined
+    const page = p?.title ?? (section ? ui.titles[section] : undefined)
+    document.title = page ? `${page} · ${site.name}` : site.name
+  }, [section, detail])
 
   // Esc goes up one level: detail to list, section to menu.
   useEffect(() => {

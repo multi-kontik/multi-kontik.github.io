@@ -93,9 +93,7 @@ export default function Contact() {
                 <span className={styles.dot} aria-hidden="true" />
                 <span className={styles.label}>{r.label}</span>
                 <span className={styles.value}>{r.value}</span>
-                <span className={styles.action} aria-hidden="true">
-                  {r.href ? C.open : copy === 'done' ? C.copied : C.copy}
-                </span>
+                <span className={styles.action}>{r.href ? C.open : copy === 'done' ? C.copied : C.copy}</span>
               </>
             )
             return (
@@ -119,7 +117,6 @@ export default function Contact() {
                     }}
                     type="button"
                     onClick={copyEmail}
-                    aria-label={`${C.copy} ${r.label}: ${r.value}`}
                     {...common}
                   >
                     {body}

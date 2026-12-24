@@ -97,7 +97,7 @@ export default function Projects({ detail, selected, onSelect }: Props) {
 function Block({ label, feature, children }: { label: string; feature?: boolean; children: ReactNode }) {
   return (
     <section className={feature ? `${styles.block} ${styles.feature}` : styles.block}>
-      <h3>{label}</h3>
+      <h2>{label}</h2>
       {children}
     </section>
   )
@@ -116,7 +116,8 @@ function Detail({ project: p, number }: { project: Project; number: number }) {
             </span>
             {p.kind}
           </p>
-          <Heading level="h2" id="project-title" className={styles.panelTitle}>
+          {/* h1 while open: the list's h1 is inert behind the panel. */}
+          <Heading level="h1" id="project-title" className={styles.panelTitle}>
             {p.title}
           </Heading>
           <p className={styles.lead}>{p.summary}</p>

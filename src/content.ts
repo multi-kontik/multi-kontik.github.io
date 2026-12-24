@@ -64,6 +64,14 @@ export const ui = {
     copyFailed: 'Could not copy. The address is shown here to select by hand.',
     open: 'Open',
   },
+  // Browser tab titles: "<page> · <name>".
+  titles: {
+    projects: 'Projects',
+    skills: 'Skills',
+    about: 'About',
+    contact: 'Contact',
+    quick: 'Quick view',
+  } as Record<string, string>,
   quick: {
     back: 'Back to the menu',
     intro: 'A plain, one-page version of this site.',
