@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { prefersReducedMotion } from '../liquid'
 import { rng } from '../random'
 import Water from './Water'
@@ -84,11 +84,13 @@ export default function Scene({ view = 'menu' }: { view?: View }) {
     const el = rootRef.current
     if (!el || prefersReducedMotion() || !window.matchMedia('(pointer: fine)').matches) return
     let tx = 0, ty = 0, x = 0, y = 0, raf = 0
+    // Each plane's transform is set directly. Driving them through a CSS
+    // variable instead makes Chrome re-rasterize every plane on every frame.
+    const planes = [...el.querySelectorAll<HTMLElement>('[data-depth]')].map((p) => ({ p, d: Number(p.dataset.depth) }))
     const loop = () => {
       x += (tx - x) * 0.06
       y += (ty - y) * 0.06
-      el.style.setProperty('--px', x.toFixed(3))
-      el.style.setProperty('--py', y.toFixed(3))
+      for (const { p, d } of planes) p.style.transform = `translate3d(${(-x * d).toFixed(2)}px, ${(-y * d * 0.4).toFixed(2)}px, 0)`
       raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 ? requestAnimationFrame(loop) : 0
     }
     const onMove = (e: PointerEvent) => {
@@ -103,9 +105,15 @@ export default function Scene({ view = 'menu' }: { view?: View }) {
     }
   }, [])
 
-  const depth = (d: number): CSSProperties => ({
-    transform: `translate(calc(var(--px, 0) * ${-d}px), calc(var(--py, 0) * ${-d * 0.4}px))`,
-  })
+  // Each depth is its own composited plane, so parallax only moves
+  // finished pictures around and never makes the browser redraw the SVG.
+  const plane = (d: number, children: ReactNode) => (
+    <div className={styles.plane} data-depth={d}>
+      <svg className={styles.svg} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
+        {children}
+      </svg>
+    </div>
+  )
 
   return (
     <div ref={rootRef} className={styles.scene} aria-hidden="true">
@@ -113,80 +121,89 @@ export default function Scene({ view = 'menu' }: { view?: View }) {
         className={styles.world}
         style={{ transform: `rotate(${v.rot}deg) scale(${v.zoom}) translate(${v.x}%, ${v.y}%)` }}
       >
-        <svg className={styles.svg} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2={SEA} gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#050B3A" />
-              <stop offset="0.7" stopColor="#0A2394" />
-              <stop offset="1" stopColor="#0B2FB8" />
-            </linearGradient>
-            <linearGradient id="sea" x1="0" y1={SEA} x2="0" y2={H} gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#2FB4F5" />
-              <stop offset="0.14" stopColor="#0B2FB8" />
-              <stop offset="1" stopColor="#050B3A" />
-            </linearGradient>
-            {/* Reflection fades with depth (mirrored space: y runs upward). */}
-            {/* Fades the reflection with depth (mirrored space: y runs upward). */}
-            <linearGradient id="reflect" x1="0" y1="0" x2="0" y2="-380" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#fff" />
-              <stop offset="1" stopColor="#000" />
-            </linearGradient>
-            <mask id="reflect-fade" maskUnits="userSpaceOnUse" x="0" y="-420" width={W} height="440">
-              <rect x="0" y="-420" width={W} height="440" fill="url(#reflect)" />
-            </mask>
-            {/* The skyline, mirrored at the waterline. Group opacity, so
-                overlapping shapes don't add up to brighter patches. */}
-            <g id="reflection" transform={`translate(0 ${SEA}) scale(1 -1)`}>
-              <g fill="#A8F7FF" opacity="0.24" mask="url(#reflect-fade)">
-                {TOWERS.map(([x, w, h]) => (
-                  <rect key={x} x={x} y={-h} width={w} height={h} />
-                ))}
-                <path d={CN_TOWER} />
-              </g>
-              {/* The moon's path on the water. */}
-              <rect x="618" y="-170" width="44" height="160" fill="#FFFFFF" opacity="0.12" />
-            </g>
-            {BANDS.map((b, i) => (
-              <clipPath key={i} id={`band-${i}`}>
-                <rect x="-200" y={SEA + b.y} width={W + 400} height={b.h} />
-              </clipPath>
-            ))}
-            <mask id="crescent">
-              <circle cx="640" cy="215" r="44" fill="#fff" />
-              <circle cx="660" cy="203" r="40" fill="#000" />
-            </mask>
-          </defs>
-
-          <g style={depth(4)}>
+        {plane(
+          5,
+          <>
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2={SEA} gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#050B3A" />
+                <stop offset="0.7" stopColor="#0A2394" />
+                <stop offset="1" stopColor="#0B2FB8" />
+              </linearGradient>
+              <mask id="crescent">
+                <circle cx="640" cy="215" r="44" fill="#fff" />
+                <circle cx="660" cy="203" r="40" fill="#000" />
+              </mask>
+            </defs>
             <rect x="-80" y="-80" width={W + 160} height={SEA + 80} fill="url(#sky)" />
             {STARS.map((s, i) => (
               <circle key={i} cx={s.x} cy={s.y} r={s.s} fill="#A8F7FF" opacity={s.o} />
             ))}
-          </g>
-          <g style={depth(8)}>
             <circle cx="640" cy="215" r="44" fill="#FFFFFF" opacity="0.92" mask="url(#crescent)" />
-          </g>
-          <g style={depth(12)}>
+          </>,
+        )}
+        {plane(
+          14,
+          <>
             <path d={FAR} fill="#08207F" />
-          </g>
-          <g style={depth(18)}>
             <path d={MID} fill="#061661" />
-          </g>
-          <g style={depth(26)}>
+          </>,
+        )}
+        {plane(
+          24,
+          <>
             <path d={NEAR} fill="#050E45" />
             {/* A ger on the steppe. */}
             <rect x="340" y="530" width="42" height="15" fill="#050B3A" />
             <path d="M335 531 Q361 509 387 531 Z" fill="#050B3A" />
             <rect x="358" y="535" width="7" height="10" fill="#A8F7FF" opacity="0.55" />
-          </g>
-          <g style={depth(30)}>
+          </>,
+        )}
+        {plane(
+          30,
+          <>
+            <defs>
+              <linearGradient id="sea" x1="0" y1={SEA} x2="0" y2={H} gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#2FB4F5" />
+                <stop offset="0.14" stopColor="#0B2FB8" />
+                <stop offset="1" stopColor="#050B3A" />
+              </linearGradient>
+              {/* Fades the reflection with depth. */}
+              <linearGradient id="reflect" x1="0" y1={SEA} x2="0" y2={SEA + 380} gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#fff" />
+                <stop offset="1" stopColor="#000" />
+              </linearGradient>
+              <mask id="reflect-fade" maskUnits="userSpaceOnUse" x="-200" y={SEA - 10} width={W + 400} height="450">
+                <rect x="-200" y={SEA - 10} width={W + 400} height="450" fill="url(#reflect)" />
+              </mask>
+              {/* The skyline and the moon's path, mirrored at the waterline. */}
+              <g id="reflection" transform={`translate(0 ${SEA}) scale(1 -1)`}>
+                <g fill="#A8F7FF">
+                  {TOWERS.map(([x, w, h]) => (
+                    <rect key={x} x={x} y={-h} width={w} height={h} />
+                  ))}
+                  <path d={CN_TOWER} />
+                </g>
+                <rect x="618" y="-170" width="44" height="160" fill="#FFFFFF" opacity="0.5" />
+              </g>
+              {BANDS.map((b, i) => (
+                <clipPath key={i} id={`band-${i}`}>
+                  <rect x="-200" y={SEA + b.y} width={W + 400} height={b.h} />
+                </clipPath>
+              ))}
+            </defs>
             <rect x="-80" y={SEA} width={W + 160} height={H - SEA + 80} fill="url(#sea)" />
             <rect x="-80" y={SEA - 1} width={W + 160} height="2" fill="#A8F7FF" opacity="0.6" />
-            {BANDS.map((b, i) => (
-              <use key={i} href="#reflection" x={b.dx} clipPath={`url(#band-${i})`} />
-            ))}
-          </g>
-        </svg>
+            {/* One opacity and one fade for all the bands together: the bands
+                don't overlap, so this looks the same as fading each one and
+                costs a single mask instead of one per band. */}
+            <g opacity="0.24" mask="url(#reflect-fade)">
+              {BANDS.map((b, i) => (
+                <use key={i} href="#reflection" x={b.dx} clipPath={`url(#band-${i})`} />
+              ))}
+            </g>
+          </>,
+        )}
         <Water />
       </div>
       <div className={styles.tint} style={{ background: v.tint }} />

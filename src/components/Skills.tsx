@@ -19,7 +19,7 @@ export default function Skills() {
   // Every project link in this tab, in reading order: what Up/Down walk through.
   const rows = useMemo(
     () =>
-      group.items.map((skill) => ({ skill, uses: usedBy(skill) })),
+      group.items.map((skill) => ({ skill, uses: usedBy(skill), courses: skills.courses[skill] ?? [] })),
     [group],
   )
   const links = useMemo(() => rows.flatMap((r) => r.uses.map((p) => ({ skill: r.skill, project: p }))), [rows])
@@ -96,7 +96,7 @@ export default function Skills() {
           {rows.map((r, row) => (
             <li key={r.skill} className={styles.row} style={{ '--i': row } as CSSProperties}>
               <span className={styles.skill}>{r.skill}</span>
-              {r.uses.length > 0 && (
+              {r.uses.length + r.courses.length > 0 && (
                 <div className={styles.uses}>
                   <span className={styles.usedIn}>{ui.skills.usedIn}</span>
                   <ul className={styles.links}>
@@ -119,6 +119,13 @@ export default function Skills() {
                         </li>
                       )
                     })}
+                    {/* Courses have no page here, so they are labels, not links. */}
+                    {r.courses.map((c) => (
+                      <li key={c} className={styles.course}>
+                        <span className={styles.linkTitle}>{c}</span>
+                        <span className={styles.linkKind}>{ui.skills.course}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               )}

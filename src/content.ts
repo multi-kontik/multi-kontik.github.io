@@ -46,10 +46,10 @@ export const ui = {
   skills: {
     tabsLabel: 'Skill groups',
     usedIn: 'Used in',
+    course: 'Course',
   },
   about: {
     education: 'Education',
-    leadership: 'Teaching and leadership',
   },
   contact: {
     inbox: 'Inbox',
@@ -184,9 +184,10 @@ export const projects: Project[] = [
   },
 ]
 
-// Each skill lists the projects that used it, from each project's `skills`.
-// TODO: R is not used by any project on the site yet. Which course used it?
+// Each skill lists the projects that used it, from each project's `skills`,
+// plus any courses in `courses` that have no project page of their own.
 export const skills = {
+  courses: { R: ['STA130'] } as Record<string, string[]>,
   tabs: [
     { id: 'languages', label: 'Languages', items: ['Python', 'C', 'Java', 'R', 'HTML/CSS'] },
     { id: 'ml-data', label: 'ML & Data', items: ['NumPy', 'LLM APIs'] },
@@ -206,22 +207,6 @@ export const about = {
     dates: 'September 2024 to April 2028 (expected)',
     gpa: 'GPA 4.0/4.0',
   },
-  leadership: [
-    {
-      role: 'Co-founder, Governing Council member',
-      org: 'Ilgeelt Association, Ulaanbaatar',
-      dates: 'March 2024 to present',
-      detail:
-        'I co-founded a non-profit for Mongolian Presidential Scholarship recipients, organized the closing ceremony of a one-year program serving more than 300 recipients, and ran five advising sessions on applications and scholarships for more than 500 Grade 12 students.',
-    },
-    {
-      role: 'English and Mathematics Teacher',
-      org: 'Miracle Education Center, Ulaanbaatar',
-      dates: 'May 2024 to July 2024',
-      detail:
-        'I prepared 16 to 20 high school students for the National Entrance Exam, tutored 10 of them one-on-one and co-developed a two-month curriculum.',
-    },
-  ],
 }
 
 export const contact = {

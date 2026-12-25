@@ -15,6 +15,13 @@
   transform-origin: 50% 50%;
 }
 
+/* One composited layer per depth: moving it never repaints the SVG. */
+.plane {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
 .svg,
 .world canvas {
   position: absolute;

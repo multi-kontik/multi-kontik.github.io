@@ -3,7 +3,10 @@ import Heading from './Heading'
 import styles from './QuickView.module.css'
 
 const L = ui.project
-const usedBy = (skill: string) => projects.filter((p) => p.skills.includes(skill)).map((p) => p.title)
+const usedBy = (skill: string) => [
+  ...projects.filter((p) => p.skills.includes(skill)).map((p) => p.title),
+  ...(skills.courses[skill] ?? []),
+]
 
 // The whole site on one plain page: no animation, no tilt, real headings.
 export default function QuickView() {
@@ -105,15 +108,6 @@ export default function QuickView() {
       <p>
         {e.school}. {e.degree}. {e.dates}. {e.gpa}.
       </p>
-      <h3>{ui.about.leadership}</h3>
-      {about.leadership.map((l) => (
-        <div key={l.role}>
-          <p className={styles.entry}>
-            <strong>{l.role}</strong>, {l.org}. {l.dates}.
-          </p>
-          <p>{l.detail}</p>
-        </div>
-      ))}
     </main>
   )
 }

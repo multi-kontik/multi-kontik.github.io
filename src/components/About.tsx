@@ -29,18 +29,6 @@ export default function About() {
               {e.dates}. {e.gpa}
             </p>
 
-            <h2 className={styles.label}>{ui.about.leadership}</h2>
-            <ul className={styles.entries}>
-              {about.leadership.map((l) => (
-                <li key={l.role}>
-                  <p className={styles.entryTitle}>{l.role}</p>
-                  <p className={styles.entryMeta}>
-                    {l.org}. {l.dates}
-                  </p>
-                  <p className={styles.entryDetail}>{l.detail}</p>
-                </li>
-              ))}
-            </ul>
           </div>
         </article>
       </div>

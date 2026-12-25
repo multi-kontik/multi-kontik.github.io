@@ -39,15 +39,6 @@
   color: var(--surface);
 }
 
-.entries {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-}
-
 .entryTitle {
   margin: 0;
   font-weight: 700;
@@ -60,14 +51,6 @@
   font-size: 1rem;
   line-height: 1.5;
   color: var(--foam);
-}
-
-.entryDetail {
-  margin: 0.4rem 0 0;
-  max-width: 40rem;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--paper);
 }
 
 @media (max-width: 700px) {
